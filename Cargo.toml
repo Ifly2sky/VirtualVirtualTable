@@ -1,0 +1,10 @@
+[package]
+name = "virtual_virtual_table"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "test"
+crate-type = ["cdylib"]
+
+[dependencies]
