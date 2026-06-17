@@ -20,13 +20,13 @@ impl Add for Adder {
 
 #[repr(C)]
 struct VTable {
-    add: *mut fn(&Adder) -> i32,
+    add: *const fn(&Adder) -> i32,
 }
 
 #[unsafe(no_mangle)]
 pub extern "C" fn fetch_virtual() -> *mut c_void {
     static mut TABLE: VTable = VTable {
-        add: Adder::add as *mut _,
+        add: Adder::add as *const _,
     };
     static mut VALUE: Adder = Adder {
         vtable: &raw mut TABLE,
