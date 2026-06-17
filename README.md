@@ -9,12 +9,9 @@ we are simulating the virtual interfaces by adding a pointer to a virtual table:
 
 ```
 struct ... {
-    vtable: *mut VTable
+    vtable: *mut (*const fn(...) -> ..., ...)
     bar: i32,
     ...
 }
-
-struct VTable {
-    foo: *const fn(&...),
-}
 ```
+Where the functions in vtable are functions in the struct.
