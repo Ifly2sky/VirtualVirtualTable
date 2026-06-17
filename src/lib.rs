@@ -4,6 +4,7 @@ pub trait Add {
     extern "C" fn add(&self) -> i32;
 }
 
+// vtable ptr has to be first value
 #[repr(C)]
 pub struct Adder {
     vtable: *mut VTable,
@@ -23,16 +24,17 @@ struct VTable {
     add: *const fn(&Adder) -> i32,
 }
 
+// my future case needs this
+static mut TABLE: VTable = VTable {
+    add: Adder::add as *const _,
+};
+static mut VALUE: Adder = Adder {
+    vtable: &raw mut TABLE,
+    a: 2,
+    b: 3,
+};
+
 #[unsafe(no_mangle)]
 pub extern "C" fn fetch_virtual() -> *mut c_void {
-    static mut TABLE: VTable = VTable {
-        add: Adder::add as *const _,
-    };
-    static mut VALUE: Adder = Adder {
-        vtable: &raw mut TABLE,
-        a: 2,
-        b: 3,
-    };
-
     &raw mut VALUE as *mut c_void
 }
